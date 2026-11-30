@@ -130,16 +130,29 @@ def main():
             if enabled:
                 additions[Path(".github/workflows") / name] = (TEMPLATES / "workflows" / name).read_text(encoding="utf-8")
 
-        for destination in (*updates, *additions):
+        destinations = [Path("manifest.yaml"), Path("README.md"), Path(".github/CODEOWNERS"),
+                        Path(".mcp.json"), Path("CLAUDE.md")] if needs_setup else []
+        if args.enable_marketplace:
+            destinations.extend([Path("marketplace.yaml"), Path(".github/workflows/create-marketplace-submission.yml")])
+        if args.enable_review:
+            destinations.append(Path(".github/workflows/claude-code-review.yml"))
+        for destination in destinations:
             if (destination.exists() or destination.is_symlink()) and not destination.is_file():
                 raise ValueError(f"Expected a file at {destination}.")
             if not destination.parent.is_dir():
                 raise ValueError(f"Expected a directory at {destination.parent}.")
 
-        for destination, content in updates.items():
-            write_file(destination, content)
-        for destination, content in additions.items():
-            write_file(destination, content, keep_existing=True)
+        if needs_setup:
+            for destination in (Path("manifest.yaml"), Path("README.md"), Path(".github/CODEOWNERS")):
+                write_file(destination, updates[destination])
+            for destination in (Path(".mcp.json"), Path("CLAUDE.md")):
+                write_file(destination, additions[destination], keep_existing=True)
+        if args.enable_marketplace:
+            for destination in (Path("marketplace.yaml"), Path(".github/workflows/create-marketplace-submission.yml")):
+                write_file(destination, additions[destination], keep_existing=True)
+        if args.enable_review:
+            destination = Path(".github/workflows/claude-code-review.yml")
+            write_file(destination, additions[destination], keep_existing=True)
         if needs_setup:
             README_TEMPLATE.unlink(missing_ok=True)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
