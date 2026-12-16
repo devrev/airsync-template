@@ -1,0 +1,25 @@
+name: Snyk vulnerabilities
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: snyk-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  snyk:
+    name: Fixable high or critical vulnerabilities
+    # The template repository is public and has no SNYK_TOKEN; repositories created from it run the check.
+    if: github.repository != 'devrev/airsync-template'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: devrev/github-actions/check-snap-in-vulnerabilities@check-snap-in-vulnerabilities-latest
+        with:
+          snyk_token: ${{ secrets.SNYK_TOKEN }}
