@@ -24,7 +24,7 @@ Commit the setup changes together on your working branch and follow the generate
 
 See the [AirSync snap-in documentation](https://developer.devrev.ai/airsync) for development guidance.
 
-The template uses `@devrev/airsync-sdk` and requires Node.js 20 or newer.
+The template uses `@devrev/airsync-sdk` and requires Node.js 20.19+, 22.13+ or 24 and newer.
 
 ## Local Fixture Testing
 
