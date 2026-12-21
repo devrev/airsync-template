@@ -6,7 +6,7 @@ Syncs data between Todo and DevRev using DevRev's AirSync platform.
 
 Install the following tools:
 
-- [Node.js 20 or newer](https://nodejs.org/en/download/)
+- [Node.js 20.19+, 22.13+ or 24 and newer](https://nodejs.org/en/download/)
 - [DevRev CLI](https://developer.devrev.ai/snapin-development/references/cli-install)
 - [jq](https://jqlang.github.io/jq/download/)
 - [ngrok](https://ngrok.com/download) (for local development)

@@ -1,11 +1,10 @@
 {
   "compilerOptions": {
     "target": "es2017",
-    "module": "commonjs",
-    "baseUrl": "./",
-    "paths": {
-      "*": ["./src/*"]
-    },
+    "module": "node20",
+    "isolatedModules": true,
+    "rootDir": "./src",
+    "types": ["node", "jest"],
     "outDir": "./dist",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
